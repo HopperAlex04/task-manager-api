@@ -23,4 +23,14 @@ public class TaskController {
     public Task createTask(@RequestBody Map<String, String> body) {
         return service.createTask(body.get("title"));
     }
+
+    @PutMapping("/{id}")
+    public Task updateTask(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        return service.updateTask(id, body.get("title"));
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteTask(@PathVariable Long id) {
+        service.deleteTask(id);
+    }
 }

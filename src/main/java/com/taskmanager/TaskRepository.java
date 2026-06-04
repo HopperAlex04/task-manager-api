@@ -19,4 +19,23 @@ public class TaskRepository {
         tasks.add(task);
         return task;
     }
+
+    public Task update(Long id, String title) {
+        Task task = findById(id);
+        task.setTitle(title);
+        return task;
+    }
+
+    public Task findById(Long id) {
+        for (int i = 0; i < tasks.size(); i++) {
+            if (tasks.get(i).getID() == id) {
+                return tasks.get(i);
+            }
+        }
+        return null;
+    }
+
+    public void delete(Long id) {
+        tasks.removeIf(task -> task.getID() == id);
+    }
 }

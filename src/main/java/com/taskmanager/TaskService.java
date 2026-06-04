@@ -19,4 +19,12 @@ public class TaskService {
     public Task createTask(String title) {
         return repository.save(title);
     }
+
+    public Task updateTask(Long id, String title) {
+        return repository.update(id, title);
+    }
+
+    public void deleteTask(Long id) {
+        repository.delete(id);
+    }
 }
